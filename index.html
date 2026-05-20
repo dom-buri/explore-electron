@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'" />
+  <title>Electron Auto-Update Boilerplate</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 2rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    h1 { margin-top: 0; }
+    button {
+      padding: 0.6rem 1.1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #888;
+      background: transparent;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(127, 127, 127, 0.1); }
+    .row { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+    .status {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      background: rgba(127, 127, 127, 0.1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Electron Auto-Update Boilerplate</h1>
+  <p>Current version: <strong id="version">loading…</strong></p>
+  <div class="row">
+    <button id="check">Check for updates</button>
+  </div>
+  <div class="status" id="status">Idle</div>
+
+  <script>
+    const versionEl = document.getElementById('version');
+    const statusEl = document.getElementById('status');
+    const checkBtn = document.getElementById('check');
+
+    window.electronAPI.getVersion().then((v) => { versionEl.textContent = v; });
+
+    checkBtn.addEventListener('click', () => {
+      statusEl.textContent = 'Requesting update check…';
+      window.electronAPI.checkForUpdates();
+    });
+
+    window.electronAPI.onUpdateStatus((status) => {
+      statusEl.textContent = status;
+    });
+  </script>
+</body>
+</html>
